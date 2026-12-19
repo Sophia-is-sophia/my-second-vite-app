@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#cfe8f5" />
+    <meta name="description" content="对着麦克风轻轻吹一口气，把蒲公英吹散。" />
+    <title>Dandelion Breath · 呼吸蒲公英</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="stage" data-ui="loading">
+      <canvas id="scene" role="img" aria-label="草地上的一朵蒲公英"></canvas>
+
+      <div id="loading" class="loading" aria-live="polite">正在展开草地…</div>
+
+      <section id="guide" class="guide" aria-live="polite">
+        <p id="hint" class="hint">对着麦克风，轻轻吹一口气吧。</p>
+        <p id="subhint" class="subhint"></p>
+        <div id="actions" class="actions ui-interactive">
+          <button id="mic-btn" class="btn" type="button">开启麦克风</button>
+          <button id="manual-btn" class="btn-link" type="button">不用麦克风，按住屏幕吹气</button>
+        </div>
+        <p id="privacy" class="privacy">声音只在本机实时分析，不会被录制、保存或上传。</p>
+        <p id="notice" class="notice" role="status"></p>
+        <button id="retry-btn" class="btn small ui-interactive" type="button" hidden>重新连接麦克风</button>
+      </section>
+
+      <button id="settings-btn" class="gear ui-interactive" type="button" aria-label="设置" aria-expanded="false" aria-controls="settings">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Zm7.4-2.3.1-.9-.1-.9 1.8-1.4a.5.5 0 0 0 .1-.6l-1.7-3a.5.5 0 0 0-.6-.2l-2.1.9a7 7 0 0 0-1.6-.9l-.3-2.2a.5.5 0 0 0-.5-.4h-3.4a.5.5 0 0 0-.5.4l-.3 2.2c-.6.2-1.1.5-1.6.9l-2.1-.9a.5.5 0 0 0-.6.2l-1.7 3a.5.5 0 0 0 .1.6l1.8 1.4-.1.9.1.9-1.8 1.4a.5.5 0 0 0-.1.6l1.7 3c.1.2.4.3.6.2l2.1-.9c.5.4 1 .7 1.6.9l.3 2.2c0 .2.3.4.5.4h3.4c.2 0 .5-.2.5-.4l.3-2.2c.6-.2 1.1-.5 1.6-.9l2.1.9c.2.1.5 0 .6-.2l1.7-3a.5.5 0 0 0-.1-.6l-1.8-1.4Z" />
+        </svg>
+      </button>
+
+      <aside id="settings" class="settings ui-interactive" hidden>
+        <h2>设置</h2>
+        <label class="row" for="sens">
+          <span>吹气灵敏度</span>
+          <span class="range-wrap"><small>低</small><input id="sens" type="range" min="0" max="100" value="50" /><small>高</small></span>
+        </label>
+        <div class="row">
+          <span>吹气测试</span>
+          <span class="meter" aria-hidden="true"><i id="meter-fill"></i></span>
+        </div>
+        <p id="meter-text" class="meter-text">对着麦克风吹一口气试试</p>
+        <div class="row buttons">
+          <button id="recal-btn" class="btn small" type="button">重新校准环境噪声</button>
+          <button id="mic-toggle" class="btn small ghost" type="button">开启麦克风</button>
+        </div>
+        <p class="tip">没反应？把嘴靠近麦克风、对准它缓缓吹气，并适当调高灵敏度。也可以随时按住屏幕（或空格键）来吹气。</p>
+      </aside>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
